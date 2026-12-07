@@ -4,6 +4,8 @@ A tiny Windows utility for pinning several unrelated windows into a single frame
 
 **Free to download and use. No account, no payment, no subscription.**
 
+Made by [xBohiti Brands](https://xbohiti.com).
+
 ## Download
 
 Get the latest free build from the [Releases page](https://github.com/xbohiti/windowFrames/releases/latest):
@@ -64,4 +66,4 @@ The GitHub Actions workflow then builds `WindowFrames.exe` and attaches it to a 
 
 ## License
 
-Freeware - free to download and use. Copyright (c) 2026 xBohiti, all rights reserved. See [LICENSE](LICENSE).
+Freeware - free to download and use. Copyright (c) 2026 xBohiti Brands, all rights reserved. See [LICENSE](LICENSE).
