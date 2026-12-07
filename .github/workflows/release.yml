@@ -1,0 +1,38 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build WindowFrames.exe
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          & $csc /target:winexe /out:WindowFrames.exe `
+            /reference:System.dll `
+            /reference:System.Windows.Forms.dll `
+            /reference:System.Drawing.dll `
+            /reference:System.Web.Extensions.dll `
+            /reference:Microsoft.VisualBasic.dll `
+            Program.cs Win32.cs PinnedWindow.cs LayoutProfile.cs MainForm.cs AssemblyInfo.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" WindowFrames.exe `
+            --title "Window Frames ${{ github.ref_name }}" `
+            --generate-notes

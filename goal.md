@@ -1,0 +1,1 @@
+The goal of this project is to create a simple program that can be used to pin multiple windows of any kind into a "Frame" and be able to customize their size. and move them as a group and still interact with them normally, the frame simply holds them and changes the size of their windows. No extra fluff, super simple and functional.

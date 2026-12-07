@@ -1,0 +1,9 @@
+# Build output (distributed through GitHub Releases instead)
+WindowFrames.exe
+*.pdb
+*.log
+
+# IDE and intermediate files
+.vs/
+bin/
+obj/
